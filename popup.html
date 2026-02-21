@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focal</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <div class="brand">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__title">Focal</span>
+        </div>
+        <label class="switch" aria-label="Enable or disable Focal">
+          <input id="enabledToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="stats" aria-live="polite">
+        <p id="wordsEncountered">📖 0 words encountered</p>
+        <p id="wordsRotation">🔁 0 words in rotation</p>
+      </section>
+
+      <section class="density">
+        <h2>Density</h2>
+        <div class="density__row">
+          <span>Low</span>
+          <input id="densitySlider" type="range" min="1" max="5" step="1" />
+          <span>High</span>
+        </div>
+        <p id="densityLabel" class="density__label">Replacing approximately 1 in 5 words</p>
+      </section>
+
+      <section>
+        <h2>Blocked Sites</h2>
+        <ul id="blocklist" class="blocklist"></ul>
+      </section>
+
+      <form id="manualBlockForm" class="manual-form">
+        <input id="manualDomain" type="text" placeholder="example.com" autocomplete="off" />
+        <button type="submit">Add domain</button>
+      </form>
+
+      <button id="blockCurrent" class="block-current">+ Add current site</button>
+      <button id="resetHistory" class="reset-history" type="button">Reset word history</button>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
